@@ -105,6 +105,7 @@ frame and the same `main.css`. Change a colour or font once in `main.css`
 | Add a page (e.g. "Now") | create `content/now.md`, add it to the menu |
 | Change colours or fonts | top of `assets/css/main.css` |
 | Unpublish a post temporarily | add `draft: true` to its header |
+| Make a post wider (long essays) | add `wide: true` to its header |
 | Schedule a post | give it a future `date` and uncomment `schedule` in the workflow |
 | Use my own domain | *Settings → Pages → Custom domain*, then update `baseURL` in `hugo.toml` |
 

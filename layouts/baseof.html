@@ -3,7 +3,7 @@
 <head>
   {{- partial "head.html" . }}
 </head>
-<body>
+<body{{ if .Params.wide }} class="wide"{{ end }}>
   <a class="skip" href="#main">Skip to content</a>
   {{- partial "header.html" . }}
   <main id="main" class="wrap">

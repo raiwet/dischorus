@@ -57,6 +57,9 @@ body {
   font: 1rem/1.65 var(--sans);
 }
 
+/* Posts with `wide: true` in their header get a wider page, for long essays */
+.wide { --measure: 52rem; }
+
 .wrap {
   max-width: var(--measure);
   margin-inline: auto;
