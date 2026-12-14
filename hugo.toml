@@ -1,0 +1,61 @@
+# ─────────────────────────────────────────────
+#  dischorus — site settings
+#  This is the only file you need to edit to change
+#  the name, description, menu or author.
+# ─────────────────────────────────────────────
+
+# The GitHub workflow overrides this automatically, so it can stay as-is.
+# Only matters when you add a custom domain later.
+baseURL = "https://example.github.io/dischorus/"
+
+title = "dischorus"
+timeZone = "America/Regina"
+enableRobotsTXT = true
+enableGitInfo = true          # "updated" dates come from git history
+
+[params]
+  lang = "en"
+  author = "Michael Raiwet"
+  description = "Notes, essays and noise."
+
+[pagination]
+  pagerSize = 10              # posts per page on the home page
+
+[permalinks]
+  posts = "/posts/:slug/"     # nice, stable URLs: /posts/my-first-post/
+
+[taxonomies]
+  tag = "tags"
+
+# Top navigation. Add or reorder entries here.
+[menus]
+  [[menus.main]]
+    name = "Home"
+    pageRef = "/"
+    weight = 1
+  [[menus.main]]
+    name = "Archive"
+    pageRef = "/posts"
+    weight = 10
+  [[menus.main]]
+    name = "Tags"
+    pageRef = "/tags"
+    weight = 20
+  [[menus.main]]
+    name = "About"
+    pageRef = "/about"
+    weight = 30
+  [[menus.main]]
+    name = "raiwet.ca"          # link back to your personal site; delete this block to remove it
+    url = "https://raiwet.ca"
+    weight = 40
+
+[markup]
+  [markup.highlight]
+    style = "github-dark"     # code block colours
+  [markup.goldmark.parser.attribute]
+    block = true              # allows {.class} on paragraphs if you ever need it
+
+[caches]
+  [caches.images]
+    dir = ":cacheDir/images"

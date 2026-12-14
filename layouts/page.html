@@ -1,0 +1,40 @@
+{{ define "main" }}
+<article class="post">
+  <header class="post-header">
+    <h1>{{ .Title }}</h1>
+    {{- if eq .Section "posts" }}
+    <ul class="meta dots">
+      <li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></li>
+      <li>{{ .ReadingTime }} min read</li>
+      {{- range .GetTerms "tags" }}
+      <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+      {{- end }}
+    </ul>
+    {{- end }}
+  </header>
+
+  <div class="prose">
+    {{ .Content }}
+  </div>
+
+  {{- if eq .Section "posts" }}
+  <div class="post-actions">
+    <button class="pill" type="button" data-share data-title="{{ .Title }}" data-url="{{ .Permalink }}">Share</button>
+  </div>
+  <nav class="post-nav" aria-label="More posts">
+    {{- with .PrevInSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ else }}<span></span>{{ end }}
+    {{- with .NextInSection }}<a class="next" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+  </nav>
+  <script>
+    // Same share button as raiwet.ca: native share sheet, or copy the link.
+    document.querySelector('[data-share]').addEventListener('click', async (e) => {
+      const b = e.currentTarget, data = { title: b.dataset.title, url: b.dataset.url };
+      try {
+        if (navigator.share) { await navigator.share(data); }
+        else { await navigator.clipboard.writeText(data.url); b.textContent = 'Link copied'; }
+      } catch (err) {}
+    });
+  </script>
+  {{- end }}
+</article>
+{{ end }}

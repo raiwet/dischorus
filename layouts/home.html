@@ -1,0 +1,14 @@
+{{ define "main" }}
+<section class="intro">
+  <p>{{ site.Params.description }}</p>
+  {{- .Content }}
+</section>
+
+{{- $paginator := .Paginate (where site.RegularPages "Section" "posts") }}
+<ul class="post-list">
+  {{- range $paginator.Pages }}
+  {{ partial "post-item.html" . }}
+  {{- end }}
+</ul>
+{{ partial "pager.html" $paginator }}
+{{ end }}

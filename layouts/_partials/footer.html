@@ -1,0 +1,15 @@
+<footer class="site-footer wrap">
+  <div class="footer-icons" aria-hidden="true">
+    <svg class="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>
+    <svg class="i-heart" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.2 1.8-2 3.3-3.2 5.4-3.2 3.6 0 5.7 3.8 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>
+    <svg class="i-wheat" viewBox="0 0 24 24" fill="currentColor"><path d="M11.3 22V6h1.4v16z"/><ellipse cx="12" cy="4" rx="1.6" ry="2.6"/><path d="M12 10.5C9.4 10.3 7.8 8.6 8 6.6c2.4.2 4 1.9 4 3.9zM12 10.5c2.6-.2 4.2-1.9 4-3.9-2.4.2-4 1.9-4 3.9zM12 14.5c-2.6-.2-4.2-1.9-4-3.9 2.4.2 4 1.9 4 3.9zM12 14.5c2.6-.2 4.2-1.9 4-3.9-2.4.2-4 1.9-4 3.9zM12 18.5c-2.6-.2-4.2-1.9-4-3.9 2.4.2 4 1.9 4 3.9zM12 18.5c2.6-.2 4.2-1.9 4-3.9-2.4.2-4 1.9-4 3.9z"/></svg>
+    <svg class="i-leaf" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.5 3.5 2-1-.5 4.5 3-2.5 1 1.5 3-.5-1.5 3.5 1.5 1-5 3.5.5 2-4.7-.7V22h-1.6v-5.2l-4.7.7.5-2-5-3.5 1.5-1L2 7.5l3 .5 1-1.5 3 2.5-.5-4.5 2 1z"/></svg>
+  </div>
+  <div>Crafted with Love in Saskatchewan, Canada</div>
+  <div class="footer-links">
+    <span>© {{ now.Year }} {{ site.Params.author }}</span>
+    {{- with site.Home.OutputFormats.Get "rss" }}
+    <a href="{{ .RelPermalink }}">RSS</a>
+    {{- end }}
+  </div>
+</footer>
