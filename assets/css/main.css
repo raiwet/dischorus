@@ -48,7 +48,12 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; overscroll-behavior-x: none; }
+/* Always reserve the scrollbar's space, so pages don't shift sideways
+   between short pages (no scrollbar) and long ones */
+html { -webkit-text-size-adjust: 100%; overscroll-behavior-x: none; scrollbar-gutter: stable; }
+/* Browsers without scrollbar-gutter (some Safari versions): always show the
+   scrollbar instead, which keeps pages from shifting the same way */
+@supports not (scrollbar-gutter: stable) { html { overflow-y: scroll; } }
 
 body {
   margin: 0;
