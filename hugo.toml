@@ -16,6 +16,7 @@ enableGitInfo = true          # "updated" dates come from git history
 [params]
   lang = "en"
   author = "Michael Raiwet"
+  authorURL = "https://raiwet.ca"   # your name in the footer links here; delete this line to unlink it
   description = "Notes, essays and noise."
 
 [pagination]
@@ -45,10 +46,6 @@ enableGitInfo = true          # "updated" dates come from git history
     name = "About"
     pageRef = "/about"
     weight = 30
-  [[menus.main]]
-    name = "raiwet.ca"          # link back to your personal site; delete this block to remove it
-    url = "https://raiwet.ca"
-    weight = 40
 
 [markup]
   [markup.highlight]

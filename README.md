@@ -101,6 +101,7 @@ frame and the same `main.css`. Change a colour or font once in `main.css`
 |---|---|
 | Change the blog name or tagline | `hugo.toml` → `title`, `description` |
 | Add a menu link | `hugo.toml` → copy a `[[menus.main]]` block |
+| Change or remove the footer link on your name | `hugo.toml` → `authorURL` |
 | Add a page (e.g. "Now") | create `content/now.md`, add it to the menu |
 | Change colours or fonts | top of `assets/css/main.css` |
 | Unpublish a post temporarily | add `draft: true` to its header |
