@@ -2,7 +2,7 @@
    dischorus — one stylesheet for every page.
    Its own fixed "vinyl" palette: cream paper, black ink
    and one red-orange label colour. Shapes and motifs
-   (pills, bullet lists, footer icons) are shared with raiwet.ca.
+   (pills, bullet lists) are shared with raiwet.ca.
    Change the look by editing the variables below.
    ───────────────────────────────────────────── */
 
@@ -18,7 +18,7 @@
   --disc: #1a181c;
   --pill: #e2dbce;
   --pill-text: rgba(26, 24, 28, .75);
-  --footer: #a89f90;          /* footer icons and text */
+  --footer: #a89f90;          /* footer text */
   --code-bg: #ebe4d7;
 
   --sans: -apple-system, BlinkMacSystemFont, "Avenir Next", Avenir, "Segoe UI",
@@ -185,7 +185,7 @@ pre code { background: none; padding: 0; font-size: inherit; }
 .post-nav a:hover { color: var(--label); }
 .post-nav .next { text-align: right; margin-left: auto; }
 
-/* ── Footer: the raiwet.ca icon row ──────────── */
+/* ── Footer ──────────────────────────────────── */
 
 .site-footer {
   display: flex;
@@ -200,10 +200,5 @@ pre code { background: none; padding: 0; font-size: inherit; }
   -webkit-user-select: none;
   user-select: none;
 }
-.footer-icons { display: flex; gap: 2.4rem; }
-.footer-icons svg { width: 1.6rem; height: 1.6rem; transition: color .6s; }
-.site-footer:hover .i-heart { color: rgb(221, 23, 16); }
-.site-footer:hover .i-wheat { color: rgb(255, 212, 0); }
-.site-footer:hover .i-leaf  { color: rgb(255, 0, 0); }
 .site-footer a:hover { color: var(--label); }
 .footer-links { display: flex; gap: 1.25rem; }
