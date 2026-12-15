@@ -4,9 +4,9 @@
 #  the name, description, menu or author.
 # ─────────────────────────────────────────────
 
-# The GitHub workflow overrides this automatically, so it can stay as-is.
-# Only matters when you add a custom domain later.
-baseURL = "https://example.github.io/dischorus/"
+# The GitHub workflow sets this automatically from the Pages settings; this
+# is just the default for building on your own computer.
+baseURL = "https://dischorus.com/"
 
 title = "dischorus"
 timeZone = "America/Regina"
