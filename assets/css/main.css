@@ -20,6 +20,11 @@
   --pill-text: rgba(26, 24, 28, .75);
   --footer: #a89f90;          /* footer text */
   --code-bg: #ebe4d7;
+  --code-keyword: #8a2d17;    /* code colours: keywords, strings, numbers, names */
+  --code-string: #4f6b2a;
+  --code-number: #a85f00;
+  --code-function: #6a3d8a;
+  --code-name: #2f5d73;
 
   --sans: -apple-system, BlinkMacSystemFont, "Avenir Next", Avenir, "Segoe UI",
           "Helvetica Neue", Helvetica, Cantarell, Ubuntu, Roboto, Noto, Arial, sans-serif;
@@ -43,6 +48,11 @@
     --pill-text: rgba(246, 242, 234, .8);
     --footer: #5c5566;
     --code-bg: #1e1b22;
+    --code-keyword: #ff8a6b;
+    --code-string: #b5cf86;
+    --code-number: #f2b866;
+    --code-function: #d1a6f0;
+    --code-name: #8cc4dd;
   }
 }
 
@@ -198,6 +208,22 @@ a:hover { color: var(--label); }
 code { font: .85em var(--mono); background: var(--code-bg); padding: .12em .4em; border-radius: 6px; }
 pre { overflow-x: auto; padding: 1rem 1.25rem; border-radius: 16px; font-size: .88rem; line-height: 1.55; }
 pre code { background: none; padding: 0; font-size: inherit; }
+
+/* Code blocks: warm colours that follow the light/dark theme.
+   Token colours are set once here; --code-* variables change for dark mode. */
+.highlight pre, pre { background: var(--code-bg); color: var(--text); }
+.chroma .c, .chroma .c1, .chroma .cm, .chroma .cs, .chroma .ch, .chroma .cp, .chroma .cpf { color: var(--muted); font-style: italic; }
+.chroma .k, .chroma .kd, .chroma .kn, .chroma .kr, .chroma .kc, .chroma .kp, .chroma .kt, .chroma .ow { color: var(--code-keyword); font-weight: 600; }
+.chroma .s, .chroma .s1, .chroma .s2, .chroma .sb, .chroma .sc, .chroma .sd, .chroma .se, .chroma .sh, .chroma .si, .chroma .sr, .chroma .ss, .chroma .sx, .chroma .dl { color: var(--code-string); }
+.chroma .m, .chroma .mi, .chroma .mf, .chroma .mh, .chroma .mo, .chroma .mb, .chroma .il, .chroma .kc { color: var(--code-number); }
+.chroma .nf, .chroma .fm, .chroma .nc, .chroma .nn, .chroma .ne, .chroma .nd { color: var(--code-function); }
+.chroma .nb, .chroma .bp, .chroma .nt, .chroma .na, .chroma .nv, .chroma .vc, .chroma .vg, .chroma .vi { color: var(--code-name); }
+.chroma .o, .chroma .p { color: var(--muted); }
+.chroma .gd { color: var(--label); }
+.chroma .gi { color: var(--code-string); }
+.chroma .err { color: var(--label); text-decoration: underline wavy; }
+.chroma .hl { display: block; background: color-mix(in srgb, var(--label) 12%, transparent); }
+.chroma .lnt, .chroma .ln { color: var(--muted); margin-right: 1em; user-select: none; }
 
 .post-actions { margin-top: 2.5rem; }
 

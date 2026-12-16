@@ -51,7 +51,7 @@ enableGitInfo = true          # "updated" dates come from git history
 
 [markup]
   [markup.highlight]
-    style = "github-dark"     # code block colours
+    noClasses = false         # code colours come from the "Code blocks" section of assets/css/main.css
   [markup.goldmark.parser.attribute]
     block = true              # allows {.class} on paragraphs if you ever need it
 
