@@ -8,7 +8,8 @@
 # is just the default for building on your own computer.
 baseURL = "https://dischorus.com/"
 
-title = "dischorus"
+title = "Dischorus"          # used in tab titles, link previews and RSS
+
 timeZone = "America/Regina"
 enableRobotsTXT = true
 enableGitInfo = true          # "updated" dates come from git history
@@ -18,6 +19,7 @@ enableGitInfo = true          # "updated" dates come from git history
   author = "Michael Raiwet"
   authorURL = "https://raiwet.ca"   # your name in the footer links here; delete this line to unlink it
   description = "Notes, essays and noise."
+  brand = "dischorus"         # the name as written in the header logo (lower case)
 
 [pagination]
   pagerSize = 10              # posts per page on the home page

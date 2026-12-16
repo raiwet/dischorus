@@ -1,6 +1,6 @@
 <footer class="site-footer wrap">
   <div class="footer-links">
-    <span>© {{ now.Year }} {{ with site.Params.authorURL }}<a class="author-link" href="{{ . }}">{{ site.Params.author }}</a>{{ else }}{{ site.Params.author }}{{ end }}</span>
+    <span>© {{ now.Year }} {{ with site.Params.authorURL }}<a class="author-link" href="{{ . }}" target="_blank" rel="noopener">{{ site.Params.author }}</a>{{ else }}{{ site.Params.author }}{{ end }}</span>
     {{- with site.Home.OutputFormats.Get "rss" }}
     <a href="{{ .RelPermalink }}">RSS</a>
     {{- end }}

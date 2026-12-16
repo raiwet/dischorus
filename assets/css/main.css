@@ -171,6 +171,17 @@ a:hover { color: var(--label); }
 /* Pages that aren't posts (like About) use the same title size as Archive and Tags */
 .post-header h1.page-title { font-size: 2.2rem; line-height: 1.15; letter-spacing: -.015em; margin: 0 0 2rem; }
 .meta { color: var(--muted); font-size: .9rem; margin: .9rem 0 2.5rem; }
+
+/* Reviews: cover art and star rating under the date line (_partials/review.html) */
+.meta:has(+ .cover), .meta:has(+ .rating) { margin-bottom: 1.5rem; }
+.cover { margin: 0 0 1rem; }
+.cover img { display: block; width: auto; max-width: min(100%, 22rem); max-height: 30rem; height: auto;
+  border-radius: 6px; box-shadow: 0 6px 24px rgba(0, 0, 0, .18); }
+.rating { display: flex; align-items: center; gap: .15rem; margin: 0 0 2.5rem; }
+.star { width: 1.5rem; height: 1.5rem; }
+.star-empty { fill: none; stroke: var(--label); stroke-width: 1.5; stroke-linejoin: round; }
+.star-fill { fill: var(--label); }
+.rating-text { margin-left: .5rem; color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
 .meta a { color: var(--accent-text); text-decoration: underline; text-decoration-color: var(--label); text-underline-offset: .2em; }
 
 .prose { font-size: 1.08rem; line-height: 1.75; }

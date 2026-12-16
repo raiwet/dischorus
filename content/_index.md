@@ -1,3 +1,3 @@
 ---
-title: "dischorus"
+title: "Dischorus"
 ---

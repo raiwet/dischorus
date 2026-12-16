@@ -66,6 +66,29 @@ content/posts/my-trip/
 
 In `index.md`: `![Boats in the harbour](harbour.jpg)`
 
+### Reviews (album or movie art and a star rating)
+
+Make the review a folder (like above) with the cover image inside, then add
+these lines to its header:
+
+```
+content/posts/prairie-static/
+├── index.md
+└── cover.jpg
+```
+
+```markdown
+cover: "cover.jpg"
+coverAlt: "Cover art for Prairie Static"
+rating: 3.5
+```
+
+The art appears under the date line, with the stars below it. Ratings are
+out of 5 in steps of half a star. Square album covers and tall movie posters
+both work; big images are shrunk automatically. You can use `rating` without
+`cover`, or the other way round. See the sample post "The Long Exposures –
+Prairie Static" (`content/posts/sample-album-review/`).
+
 ---
 
 ## How it's organized
@@ -106,6 +129,7 @@ frame and the same `main.css`. Change a colour or font once in `main.css`
 | Change colours or fonts | top of `assets/css/main.css` |
 | Unpublish a post temporarily | add `draft: true` to its header |
 | Make a post wider (long essays) | add `wide: true` to its header |
+| Add cover art / a star rating | `cover:` and `rating:` in its header (see Reviews above) |
 | Schedule a post | give it a future `date` and uncomment `schedule` in the workflow |
 | Use my own domain | *Settings → Pages → Custom domain*, then update `baseURL` in `hugo.toml` |
 

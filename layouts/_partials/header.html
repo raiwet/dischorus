@@ -1,5 +1,5 @@
 <header class="site-header wrap">
-  <a class="brand" href="{{ site.Home.RelPermalink }}">{{ partial "disc.html" . }}{{ site.Title }}</a>
+  <a class="brand" href="{{ site.Home.RelPermalink }}">{{ partial "disc.html" . }}{{ site.Params.brand | default site.Title }}</a>
   <nav class="site-nav" aria-label="Main">
     {{- range site.Menus.main }}
     <a class="pill" href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a>

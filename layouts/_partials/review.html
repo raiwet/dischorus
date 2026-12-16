@@ -1,0 +1,33 @@
+{{- /*
+  Album / movie art and a star rating, shown under the date line.
+  In a post's header:
+    cover: "cover.jpg"        an image in the post's folder (or a full https:// link)
+    coverAlt: "Album art for …"
+    rating: 4.5               out of 5, in steps of 0.5
+  Either one can be used without the other.
+*/ -}}
+{{- with .Params.cover }}
+  {{- $src := . }}
+  {{- $w := 0 }}{{ $h := 0 }}
+  {{- with $.Resources.Get . }}
+    {{- $img := .Fit "900x1350 q85" }}
+    {{- $src = $img.RelPermalink }}{{ $w = $img.Width }}{{ $h = $img.Height }}
+  {{- end }}
+<figure class="cover">
+  <img src="{{ $src }}" alt="{{ $.Params.coverAlt | default (printf "Cover art for %s" $.Title) }}"{{ with $w }} width="{{ . }}"{{ end }}{{ with $h }} height="{{ . }}"{{ end }}>
+</figure>
+{{- end }}
+{{- with .Params.rating }}
+  {{- $r := float . }}
+<div class="rating" role="img" aria-label="Rated {{ $r }} out of 5">
+  {{- range seq 5 }}
+    {{- $state := cond (ge $r (float .)) "full" (cond (ge $r (sub (float .) 0.5)) "half" "empty") }}
+  <svg class="star {{ $state }}" viewBox="0 0 24 24" aria-hidden="true">
+    {{- if eq $state "half" }}<defs><clipPath id="half-{{ . }}"><rect width="12" height="24"/></clipPath></defs>{{ end }}
+    <path class="star-empty" d="M12 2.5l2.94 6.1 6.56.86-4.8 4.6 1.2 6.54L12 17.4l-5.9 3.2 1.2-6.54-4.8-4.6 6.56-.86z"/>
+    {{- if ne $state "empty" }}<path class="star-fill"{{ if eq $state "half" }} clip-path="url(#half-{{ . }})"{{ end }} d="M12 2.5l2.94 6.1 6.56.86-4.8 4.6 1.2 6.54L12 17.4l-5.9 3.2 1.2-6.54-4.8-4.6 6.56-.86z"/>{{ end }}
+  </svg>
+  {{- end }}
+  <span class="rating-text">{{ $r }}/5</span>
+</div>
+{{- end }}
