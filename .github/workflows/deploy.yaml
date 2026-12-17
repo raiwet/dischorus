@@ -33,7 +33,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          fetch-depth: 0      # full history, for "updated" dates
+          fetch-depth: 0      # full history, for each page's "last changed" date
 
       - name: Configure Pages
         id: pages

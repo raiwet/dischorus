@@ -26,16 +26,8 @@
     {{- with .PrevInSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ else }}<span></span>{{ end }}
     {{- with .NextInSection }}<a class="next" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
   </nav>
-  <script>
-    // Same share button as raiwet.ca: native share sheet, or copy the link.
-    document.querySelector('[data-share]').addEventListener('click', async (e) => {
-      const b = e.currentTarget, data = { title: b.dataset.title, url: b.dataset.url };
-      try {
-        if (navigator.share) { await navigator.share(data); }
-        else { await navigator.clipboard.writeText(data.url); b.textContent = 'Link copied'; }
-      } catch (err) {}
-    });
-  </script>
+  {{- $share := resources.Get "js/share.js" | minify | fingerprint }}
+  <script src="{{ $share.RelPermalink }}" integrity="{{ $share.Data.Integrity }}" defer></script>
   {{- end }}
 </article>
 {{ end }}

@@ -106,6 +106,7 @@ layouts/                   ← the HTML templates (shared by every page)
   taxonomy.html / term.html← tag index and per-tag lists
   _partials/               ← small pieces reused everywhere
 assets/css/main.css        ← the ONE stylesheet for the whole site
+assets/js/share.js         ← the Share button at the end of each post
 static/                    ← files copied as-is (favicon, etc.)
 .github/workflows/         ← builds and publishes automatically
 ```

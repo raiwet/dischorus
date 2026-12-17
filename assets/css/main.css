@@ -128,6 +128,11 @@ a:hover { color: var(--label); }
 .brand:hover { color: inherit; }
 .brand svg { width: .9em; height: .9em; flex: none; transition: transform .6s; }
 .brand:hover svg { transform: rotate(180deg); }
+/* The record: black (cream in dark mode) with a red label */
+.disc-record { fill: var(--disc); }
+.disc-grooves, .disc-shine { stroke: var(--bg); }
+.disc-label { fill: var(--label); }
+.disc-hole { fill: var(--bg); }
 
 .site-nav {
   display: flex;

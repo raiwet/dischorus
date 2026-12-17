@@ -12,7 +12,7 @@ title = "Dischorus"          # used in tab titles, link previews and RSS
 
 timeZone = "America/Regina"
 enableRobotsTXT = true
-enableGitInfo = true          # "updated" dates come from git history
+enableGitInfo = true          # each page's "last changed" date (in the sitemap) comes from git history
 
 [params]
   lang = "en"
